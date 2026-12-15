@@ -1,364 +1,46 @@
-                                                                                     BMW CAR Sales Analytics
+Automotive Sales Performance & YoY Growth Analysis (2010–2024)
 
-###### 
+Tech Stack: SQL (Exploratory Aggregation, YoY Growth Calculations, Conditional Grouping) • Power BI (Interactive Dashboards, Dynamic Date Slicers) • Excel
 
+1. Executive Summary
 
+An end-to-end exploratory and time-series sales analysis covering 15 years (2010–2024) of global BMW sales data across 11 vehicle models, 6 global regions, 4 fuel types, and 3 engine size categories. While macro-level annual sales remain relatively steady between 149M and 164M, Year-over-Year (YoY) percentage growth modeling uncovers sharp divergence across individual models—highlighting rapid expansion in SUVs/flagships (X6 +186.7%, 7 Series +166.7%) alongside steep contraction in sports sedans (M3 -80.0%, 3 Series -33.3%).
 
-###### Project Overview
+2. Key Analytical Findings & Dashboard Insights
 
 
+A. Macro Yearly Trend & Model-Wise Overall Sales
 
-             This project is about analyzing BMW car sales data using power BI and SQL. The Main purpose of this project was to understand  the fundamentals of data exploration, simple transformations, and creating basic dashboards.  The focus here is not on advanced analysis but on getting comfortable with working on a dataset, building clean visual reports, and understanding how different parts of a sales dataset connect with each other. This project helped me learn the basics of Power BI and SQL, improve my confidence in handling data, and practice presenting insights in a simple and clear way.
+• Steady Annual Volume (2010–2024): Total yearly sales remain stable across the 15-year period, peaking at 164M in 2022 (followed by 161M in 2024) and dipping to a low of 149M in 2023.
+• Cumulative Model Leaders: Across all 11 models, cumulative sales are led by the 7 Series (218M), i8 (215M), X1 (215M), and 3 Series (214M), while the M3 (205M) ranks lowest overall.
 
+B. YoY Model Performance & Growth Divergence (Core Finding)
 
+• Top Growth Models (2010–2024): Average YoY percentage change analysis identifies strong long-term expansion in the X6 (+186.7%), 7 Series (+166.7%), and 5 Series (+146.7%), followed by M5 (+80.0%) and X3 (+80.0%).
+• Contracting Models: Only two models show negative average YoY percentage growth over the full period—the M3 (-80.0%) and 3 Series (-33.3%)—while average absolute YoY unit/volume deltas show the sharpest single-period dips in X5 (-1.45M) and M5 (-1.40M).
+• Dynamic Year Slicing: Interactive date-range filtering (2010–2024) tracks how Top 3 and Bottom 3 growth rankings shift across custom economic windows.
 
+C. Regional, Powertrain & Engine Category Breakdown
 
+• Regional Distribution: Sales are closely balanced across all 6 global regions, led by Europe (38.59M) and Asia (38.41M), followed by North America (37.56M), Middle East (37.29M), South America (36.95M), and Africa (36.90M). Top model-region combinations include i8 in Europe (39M), X1 in Asia (38M), and 7 Series across North America (38M) & Middle East (37M).
+• Fuel Type & Transmission Split:
+	• Fuel Mix: Nearly evenly distributed across Hybrid (592M | 25.45%), Petrol (581M | 25.00%), Electric (580M | 24.94%), and Diesel (572M | 24.61%).
+	• Transmission Mix: Manual (50.27%) holds a narrow lead over Automatic (49.73%).
+• Engine Size Funnel: Medium Engines (732M) generate the highest cumulative sales, followed by Large Engines (627M) and Small Engines (301M — 41.2% of Medium Engine volume).
 
+3. Analytical Workflow & SQL Engineering
 
+1. Data Validation & Schema Profiling: Verified numeric precision, decimal/integer casting, and regional consistency across multi-year records prior to modeling.
+2. SQL Exploratory & YoY Queries: Wrote GROUP BY, CASE WHEN, and period-over-period comparison queries to compute cumulative sales, regional/fuel breakdowns, engine size tiers, and YoY growth percentages.
+3. Multi-View Power BI Reporting: Built 10 focused analytical views with dynamic year-range slicers to separate macro stability from model-level YoY volatility.
 
-###### Objectives
+4. Actionable Business Recommendations
 
+1. Re-Evaluate Positioning for Contracting Sedans: Investigate pricing, regional demand, and buyer migration away from the M3 (-80.0%) and 3 Series (-33.3%) toward SUVs like the X6 (+186.7%).
+2. Use Rolling YoY % Metrics Over Cumulative Totals: Because cumulative sales hide multi-year declines (e.g., 3 Series ranks 4th in total volume at 214M despite a -33.3% YoY decline), track rolling YoY growth rates to spot downturns early.
+3. Prioritize Medium-Engine & Balanced Powertrain Inventory: Align production and regional distribution around Medium Engine platforms while maintaining balanced Hybrid, Electric, Petrol, and Diesel supply across Europe and Asia.
 
+5. Repository Contents
 
-      To practice analyzing a basic sales dataset and understand how to extract simple insights from it.
-
-      To get hands-on experience with Power Bi by creating clean and easy-to-understand dashboards.
-
-      To learn how to use SQL for basic data exploration and checking values before visualizing them.
-
-      To understand how different fields in a dataset(Such as model, region, production, Fuel type, Engine Size, etc.) contribute to overall sales patterns.
-
-      To build confidence in connecting, transforming, and visualizing data in a beginner-level project.
-
-
-
-
-
-
-
-###### Dataset source
-
-
-
-       The dataset used in this  project was downloaded from Kaggle. It is a publicly available dataset and was used only for learning and practice purposes . I did not collect or create the data myself. This project is purely for educational and portfolio use.
-
-
-
-###### 
-
-
-
-
-
-###### Tools used
-
-
-
-**Power BI** - for creating dashboards and visualizing the data
-
-
-
-**SQL** - for basic data exploration, checking counts and validating values
-
-
-
-**Libre office** - for quick viewing and simple checks of the dataset
-
-
-
-
-
-
-
-
-
-###### project Workflow
-
-
-
-**1. Understanding the Dataset**
-
-
-
-I started reviewing the dataset structure, checking the available columns, and understanding what type of information was present ( such as model, region, sales value,
-
-etc.). This step helped me to plan what kind o dashboards I could create.
-
-
-
-**2. SQL Exploration**
-
-
-
-Before moving into visualization, I used basic SQL queries to explore the dataset. This included checking record counts, model-wise distributions, region-wise totals, and verifying that the values were consistent.
-
-
-
-**3.Data review in Libre office**
-
-
-
-I used Libre office to quickly browse the dataset, confirm the columns, and ensure the data was already clean. Since the file did not require major cleaning, this step was mainly for validation.
-
-
-
-**4. Dashboard creation in Power BI**
-
-
-
-After understanding the data, I imported it into Power BI and created a set of simple dashboards that focus on model performance, region trends, production year patterns, and Overall sales views.
-
-
-
-**5. Insights Extraction**
-
-
-
-Finally, I observed the visuals and noted down the basic insights that the dashboards revealed, such as which models perform well and which regions contribute more to sales.
-
-
-
-
-
-
-
-
-
-###### Dashboards Created
-
-
-
-Below is the list of dashboards I created for this project
-
-
-
-1\. Model-wise overall sales
-
-
-
-2\. Sales distribution by Transmission Type
-
-
-
-3\. Sales Breakdown by Fuel Type
-
-
-
-4\. Model and Region Sales Comparison
-
-
-
-5\. Yearly Sales Trend (2010-2024)
-
-
-
-6\. Region wise total sales overview
-
-
-
-7\. Engine category sales summary
-
-
-
-8\. Lowest performing Models(Average YOY change)
-
-
-
-9\. Model Performance change analysis(2010-2024)
-
-
-
-10\. Top \& Bottom 3 models by Growth Percentage(2010-2024)
-
-
-
-
-
-
-
-
-
-###### Key Insights(Based on My 10 Dashboards)
-
-
-
-**1. Model-wise overall sales**
-
-
-
-The dataset shows that sales are fairly balanced across most BMW models. No single model dominates the entire dataset, but a few models slightly lead in total sales volume.
-
-
-
-**2. Sales distribution by Transmission Type**
-
-
-
-Both transmission types (Automatic and Manual) show stable sales patterns. Automatic transmissions have a slightly higher share, which matches general automotive trends.
-
-
-
-
-
-**3. Sales Breakdown by Fuel Type**
-
-
-
-Sales based on fuel type show a clear preference toward petrol models, followed by diesel. Other fuel types appear in much smaller proportions, indicating BMW’s main customer base leans toward conventional engine types.
-
-
-
-
-
-**4. Model and Region Sales Comparison**
-
-
-
-Sales are spread almost evenly across regions, with no extreme gaps. A few regions consistently contribute slightly higher sales, but overall, the distribution remains fairly uniform.
-
-
-
-
-
-**5. Yearly Sales Trend (2010-2024)**
-
-
-
-Sales across the years show a simple up-and-down pattern without dramatic spikes. Most years maintain moderate stability. Only through deeper analysis do we notice two models gradually declining over the 14-year period.
-
-
-
-
-
-6\. **Region wise total sales overview**
-
-
-
-All regions show similar total sales values, with only small differences between them. This indicates that BMW has a fairly consistent market presence across regions in this dataset.
-
-
-
-
-
-**7.Engine category sales summary**
-
-
-
-Sales vary slightly across different engine categories, with some engine types performing better than others. However, there is no extreme variation — most categories fall within a similar sales range.
-
-
-
-
-
-**8. Lowest performing Models(Average YOY change)**
-
-
-
-A few models show negative average growth over the years, indicating a gradual decline in performance. This dashboard helped identify slow-declining models, but the downward trends are steady rather than sudden.
-
-
-
-
-
-**9. Model Performance change analysis(2010-2024)**
-
-
-
-With deeper analysis, two models stand out:
-
-
-
-3 Series → approx. –33.3% decline
-
-
-
-M3 → approx. –80% decline
-
-
-
-These declines are not immediately visible from general sales dashboards, but become clear when comparing long-term performance over 14 years.
-
-
-
-
-
-**10. Top \& Bottom 3 models by Growth Percentage(2010-2024)**
-
-
-
-The dashboard consists of two slides for top 3 and bottom 3 models on the list attached with a slicer from the year 2010-2024 which will be helpful in understanding the sales growth and decline of each model .For some periods, certain models appear in the top 3, but when the year range is changed, different models move into the top or bottom positions. This indicates that model performance is not constant throughout the entire timeline, and the ranking depends on the specific years being compared. The dashboard is useful for exploring how different models improved or declined in different time periods rather than identifying permanent top or bottom performers.
-
-
-
-
-
-
-
-
-
-###### Challenges Faced
-
-
-
-One of the main challenges was handling decimal and integer conversions when exploring the dataset. Some numeric fields required format adjustments to ensure correct aggregation and visualization.
-
-
-
-Since the dataset was already clean, there was no major data cleaning step, but verifying the values through SQL and LibreOffice Calc took some time.
-
-
-
-Understanding model performance across long time periods (2010–2024) required checking multiple visuals, especially because trends were not always obvious at first glance.
-
-
-
-In Dashboard 10, interpreting top and bottom model performance was challenging because the results change completely based on the slicer, meaning there is no single fixed ranking.
-
-
-
-While building visuals, deciding the best way to represent model-wise and region-wise sales took experimentation to make the dashboards simple and easy to read.
-
-
-
-
-
-
-
-
-
-
-
-###### Conclusion
-
-
-
-This project was a simple and beginner-friendly attempt to understand how to explore a dataset and build basic dashboards. By working with BMW sales data, I gained practical experience in using SQL for quick checks, reviewing data with LibreOffice Calc, and creating clear visual reports using Power BI.
-
-
-
-The project helped me understand how different fields such as model, region, engine type, and year contribute to overall patterns in the dataset. Even though the insights were not extremely complex, the analysis improved my confidence in handling data and presenting results in a structured way.
-
-
-
-Overall, this project strengthened my basic data analysis skills and gave me a clear idea of how to approach similar datasets in the future.
-
-
-
-
-
-
-
-###### Repository Contents
-
-
-
-**README.md** – This file contains the project overview, objectives, workflow, dashboards, insights, challenges, and conclusion.
-
-
-
-**Dashboards/** – A folder containing the images of all 10 dashboards created in Power BI.
-
-
-
-**Notes (Optional)** – Any additional screenshots or notes related to decimal conversion checks or SQL exploration steps.
-
+• SQL Queries/ — Exploratory aggregation, regional/fuel breakdown, and YoY growth SQL scripts.
+• Dashboard/ — Power BI visual exports covering macro trends, YoY model rankings, regional comparisons, and powertrain splits.
