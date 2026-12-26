@@ -43,4 +43,7 @@ C. Regional, Powertrain & Engine Category Breakdown
 5. Repository Contents
 
 • SQL Queries/ — Exploratory aggregation, regional/fuel breakdown, and YoY growth SQL scripts.
-• Dashboard/ — Power BI visual exports covering macro trends, YoY model rankings, regional comparisons, and powertrain splits.
+• Dashboard/ — Power BI visual exports covering macro trends, YoY model rankings, regional comparisons, and powertrain splits. 
+
+
+"Note: This project uses a public Kaggle dataset. Its total sales numbers are much higher than BMW's real-world sales, so the analysis focuses on year-on-year trends, not absolute volume."
